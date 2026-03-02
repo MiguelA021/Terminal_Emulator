@@ -5,6 +5,18 @@ public class CursorState {
     private int row;
     private int col;
     private boolean visible = true;
+    private static CursorState instance;
+
+    private CursorState(){
+
+    }
+
+    public static CursorState getInstance(){
+        if(instance == null){
+             instance = new CursorState();
+        }
+        return instance;
+    }
 
     public int getRow() { return row; }
     public int getCol() { return col; }

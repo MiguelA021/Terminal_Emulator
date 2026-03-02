@@ -2,6 +2,7 @@ package org.example.UI;
 
 
 import org.example.Controller.TerminalController;
+import org.example.Model.CursorState;
 import org.example.Model.TerminalModel;
 import org.example.Model.TerminalCell;
 
@@ -16,13 +17,13 @@ public class TerminalPanel extends JPanel {
     private TerminalTheme theme;
     private TerminalController controller;
 
-    public TerminalPanel(TerminalModel model,
-                         TerminalTheme theme,
-                         TerminalController controller) {
+
+    public TerminalPanel(TerminalModel model, TerminalTheme theme, TerminalController controller) {
 
         this.model = model;
         this.theme = theme;
         this.controller = controller;
+
 
         setBackground(theme.getBackgroundColor());
         setFocusable(true);
@@ -67,6 +68,15 @@ public class TerminalPanel extends JPanel {
                 controller.sendCharacter('\b');
             }
         });
+
+        //CLEAR
+        inputMap.put(KeyStroke.getKeyStroke("<Ctrl>-l"), "clear");
+        actionMap.put("clear", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+//TODO
+            }
+        });
     }
 
     @Override
@@ -82,13 +92,16 @@ public class TerminalPanel extends JPanel {
 
                 if (cell != null) {
                     g.setColor(cell.getForeground());
-                    g.drawString(
-                            String.valueOf(cell.getCharacter()),
-                            c * 10,
-                            (r + 1) * 15
-                    );
+                    g.drawString(String.valueOf(cell.getCharacter()), c * 10, (r + 1) * 15);
                 }
+
+
             }
         }
+        g.setColor(theme.getCursorColor());
+        int x = CursorState.getInstance().getCol() * 10;  // depende del ancho de tu fuente
+        int y = CursorState.getInstance().getRow() * 15;  // depende de la altura de la fuente
+        g.fillRect(x , y + 1, 5, 15);  // subrayado del cursor
+
     }
 }

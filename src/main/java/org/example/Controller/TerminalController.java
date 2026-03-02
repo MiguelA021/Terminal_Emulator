@@ -12,15 +12,12 @@ public class TerminalController {
     private TerminalPanel view;
     private ProcessConnector process;
     private AnsiParser ansiParser;
-    private InputHandler inputHandler;
 
     public TerminalController(TerminalModel model, TerminalPanel view, ProcessConnector process) {
         this.model = model;
         this.view = view;
         this.process = process;
         this.ansiParser = new AnsiParser(model);
-        this.inputHandler = new InputHandler(process);
-
 
     }
 
@@ -33,6 +30,38 @@ public class TerminalController {
     }
 
     public void sendCharacter(char ch) {
+        if (ch == '\b') {
+
+            model.backspace();
+
+            javax.swing.SwingUtilities.invokeLater(() -> {
+                view.repaint();
+            });
+
+            // Enviar DEL (127) en vez de \b
+            process.write(String.valueOf((char) 127));
+
+            return;
+        }
+
+        if (ch == '\n') {
+
+            model.newLine();
+
+            javax.swing.SwingUtilities.invokeLater(() -> {
+                view.repaint();
+            });
+
+            process.write(System.lineSeparator());
+            return;
+        }
+
+        model.writeChar(ch);
+
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            view.repaint();
+        });
+
         process.write(String.valueOf(ch));
     }
 

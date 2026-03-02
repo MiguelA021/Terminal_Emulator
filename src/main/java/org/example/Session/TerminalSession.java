@@ -17,7 +17,7 @@ public class TerminalSession {
 
     public TerminalSession() {
 
-        model = new TerminalModel(80, 24);
+        model = new TerminalModel(100, 24);
         process = new ProcessConnector();
         controller = new TerminalController(model, null, process);
 

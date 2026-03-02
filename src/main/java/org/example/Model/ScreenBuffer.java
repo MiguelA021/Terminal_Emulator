@@ -3,8 +3,8 @@ package org.example.Model;
 public class ScreenBuffer {
 
     private TerminalCell[][] cells;
-    private int rows;
-    private int cols;
+    public int rows;
+    public int cols;
 
     public ScreenBuffer(int cols, int rows) {
         this.rows = rows;

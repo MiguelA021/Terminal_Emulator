@@ -25,9 +25,9 @@ public class ProcessConnector {
                     ? "cmd"
                     : "bash";
 
-            ProcessBuilder builder = new ProcessBuilder(shell);
+            ProcessBuilder builder = new ProcessBuilder(shell, "-i");
             builder.directory(new File(workingDir));
-            process = Runtime.getRuntime().exec("ls ");
+            process = builder.start();
 
 
             writer = new BufferedWriter(

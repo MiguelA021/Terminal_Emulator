@@ -9,24 +9,23 @@ public class TerminalModel {
     public TerminalModel(int cols, int rows) {
         screenBuffer = new ScreenBuffer(cols, rows);
         scrollbackBuffer = new ScrollbackBuffer(1000);
-        cursor = new CursorState();
+        cursor = CursorState.getInstance();
 
     }
 
     public void writeChar(char ch) {
-        System.out.println("RECIBIDO: " + ch);
 
         if (ch == '\n') {
             newLine();
             return;
         }
 
-        if (cursor.getCol() >= 80) {
+        if (cursor.getCol() >= screenBuffer.cols) {
             newLine();
         }
 
-        if (cursor.getRow() >= 24) {
-            cursor.setRow(23);
+        if (cursor.getRow() >= screenBuffer.rows) {
+            cursor.setRow(screenBuffer.rows-1);
         }
 
         screenBuffer.setCell(cursor.getCol(), cursor.getRow(),
@@ -51,5 +50,19 @@ public class TerminalModel {
 
     public TerminalCell getCell(int r, int c) {
         return screenBuffer.getCell(c, r);
+    }
+
+    public void backspace() {
+
+        if (cursor.getCol() > 0) {
+
+            cursor.setCol(cursor.getCol() - 1);
+
+            screenBuffer.setCell(
+                    cursor.getCol(),
+                    cursor.getRow(),
+                    new TerminalCell(' ')
+            );
+        }
     }
 }
